@@ -3,7 +3,7 @@
 - **Penguji**: Sabila Mardhatillah (NIM: 23367048)
 - **Mata Kuliah**: Pengembangan Web (DGT1.62.7009)
 - **Tanggal Uji**: 5 November 2026
-- **Versi Node.js**: v22.18.0 (atau versi yang aktif di terminalmu)
+- **Versi Node.js**: v24.21.0
 
 ---
 

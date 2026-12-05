@@ -393,7 +393,6 @@ telah diambil.
 <div>
 <p class="eyebrow">Untuk penyedia makanan</p>
 <h2>Stok berlebih,<br />peluang baru.</h2>
-48
 <p>
 Tawarkan makanan yang masih layak konsumsi, pulihkan nilainya, dan
 catat perkembangan usaha Anda dalam satu tempat.

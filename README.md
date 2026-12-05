@@ -1,33 +1,28 @@
+Developed by Sabila Mardhatillah (23367048)
+
 # SisaBaik — Platform Penyelamatan Makanan Sisa
 
 SisaBaik adalah platform berbasis web *full-stack* yang menghubungkan usaha penyedia makanan yang memiliki stok berlebih yang masih layak konsumsi dengan konsumen yang membutuhkan[cite: 1, 12]. Platform ini bertujuan mengurangi sampah makanan (*food waste*) sekaligus memulihkan nilai ekonomi stok usaha[cite: 1, 33].
 
 ---
 
-## Architecture & Tech Stack
+## Pengujian & Deployment — Chapter 11 (Minggu 12)
 
-- **Frontend**: Vue 3 (Composition API `<script setup>`), Vite, Tailwind CSS / Custom CSS Token, SVG Assets[cite: 1, 3, 4, 34]
-- **Backend**: Node.js, Express.js REST API
-- **Database**: PostgreSQL[cite: 3, 8]
-- **Authentikasi & Otentikasi**: JWT (JSON Web Token), Role-Based Access Control (RBAC)[cite: 3, 9]
+### Arsitektur Satu Origin & Lingkungan
+- **Pengembangan (`npm run dev` di root + `npm --prefix frontend run dev`):** Vite berjalan di `http://127.0.0.1:5173/#/` dengan proxy `/api` ke Express (`http://127.0.0.1:3000`).
+- **Build & Jalankan Lokal Satu Origin (`npm run build` lalu `npm run start:local`):** Express menyajikan `frontend/dist` sekaligus `/api` pada `http://127.0.0.1:3000/#/` menggunakan `.env` lokal (`PGSSL=disable`, `TRUST_PROXY_HOPS=0`).
+- **Cloud Publik (Render Free + Neon Free):** Express menyajikan `frontend/dist` dan `/api` melalui HTTPS pada origin layanan Render (`HOST=0.0.0.0`, `TRUST_PROXY_HOPS=1`, `NODE_ENV=production`, `PGSSL=require`) terhubung ke database Neon.
+- **URL Publik Teruji:** *(isi URL HTTPS layanan Render Anda)*.
 
----
+### Inisialisasi Cloud & Peninjauan Usaha
+- Database Neon baru yang kosong diinisialisasi dari perangkat pengelola menggunakan `.env.cloud` (`CLOUD_CONFIRM_DATABASE` sesuai database tujuan) lewat `npm run db:init:cloud` (menjalankan `11_schema_cloud.sql` dan `12_alur_transaksi.sql` tanpa seed).
+- Pengguna mendaftar mandiri lewat halaman **Daftar**; penyedia baru berstatus `menunggu` hingga ditinjau pengelola lewat `npm run penyedia:verifikasi:cloud <email>` dan diperiksa melalui tombol **Periksa status** pada **Profil usaha**.
 
-## Persyaratan Sistem
+### Perintah Pengujian & Verifikasi
+- `npm run deploy:test http://127.0.0.1:3000` atau `npm run deploy:test https://NAMA-LAYANAN-ANDA.onrender.com`.
+- `npm run workflow:test` untuk regresi alur transaksi pada PostgreSQL lokal.
+- Dokumentasi hasil uji, performa/aksesibilitas, log tersamar, dan refleksi disimpan pada `docs/minggu12/`.
 
-- **Node.js**: `^22.18.0` atau `>=24.12.0`[cite: 9, 10]
-- **npm**: v10+
-- **PostgreSQL**: v16+
-- **Git**: Versi terbaru
-
----
-
-## Panduan Instalasi & Pengoperasian
-
-Repositori ini menggunakan struktur *monorepo* sederhana di mana Backend berada di folder utama (*root*) dan Frontend berada di dalam subfolder `frontend/`[cite: 8, 9, 10].
-
-### 1. Pengaturan Backend (REST API)
-
-1. **Masuk ke root repositori:**
-   ```bash
-   cd sisabaik-api
+### Definisi Metrik & Batasan Fitur
+- Metrik dashboard dihitung di server per akun (`pembeli_id` / `penyedia_id`) dari seluruh riwayat: belanja/pendapatan dan penghematan/diskon dihitung pada pesanan yang selesai, tercatat diambil (`diambil_pada` terisi), serta berstatus pembayaran `dibayar` atau `gratis`; `penghematanBiayaPenjual` bernilai `null` karena biaya modal/pembuangan tidak dicatat.
+- **Batasan:** Sesi token di memori hilang saat refresh, belum ada payment gateway/reset sandi/verifikasi email/idempotency key/realtime, tidak ada dashboard admin publik, `penghematanBiayaPenjual` bernilai `null`, serta layanan gratis Render/Neon memiliki batas idle/sleep dan kuota paket gratis.

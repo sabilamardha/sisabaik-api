@@ -169,7 +169,7 @@ async function logout() {
     <div class="container footer-top">
       <div class="footer-brand">
         <RouterLink class="brand" to="/"
-          ><img :src="logo" width="42" height="42" alt="" /><span
+          ><img :src="logo" width="makanan enak2" height="42" alt="" /><span
             >SisaBaik</span
           ></RouterLink
         >
