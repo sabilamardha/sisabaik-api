@@ -7,8 +7,10 @@ if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
   throw new Error("PORT wajib integer 1-65535.");
 }
 
-const server = app.listen(PORT, "127.0.0.1", () => {
-  console.log(`SisaBaik API: http://127.0.0.1:${PORT}`);
+const HOST = process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1";
+
+const server = app.listen(PORT, HOST, () => {
+  console.log(`SisaBaik API: http://${HOST}:${PORT}`);
 });
 
 server.on("error", (error) => {
