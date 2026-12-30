@@ -10,9 +10,8 @@ SisaBaik adalah platform berbasis web *full-stack* yang menghubungkan usaha peny
 
 | Peran | Email | Password |
 |---|---|---|
-| Penyedia | `rina.baru@example.test` | `password123456789` |
-| Pembeli | `sabila.new@example.test` | `password123456789` |
-| Penyedia | `sabila@gmail.com` | `password123456789` |
+| Penyedia | `sabil@gmail.com` | `password123456789` |
+| Pembeli | `sabila@gmail.com` | `password123456789` |
 | Pembeli | `mardha@gmail.com` | `password123456789` |
 
 Akun ini hanya untuk pengembangan dan **harus dihapus atau diganti** sebelum dipakai sungguhan.

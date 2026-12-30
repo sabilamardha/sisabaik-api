@@ -11,6 +11,7 @@ INSERT INTO penyedia (
     ) VALUES
     (1, 'Lapau Uni Rina', 'JI. Merpati No. 10, Padang', '081200000001', 'terverifikasi'),
     (2, 'Roti Minang', 'JI. Sudirman No. 21, Padang', '081200000002', 'terverifikasi');
+    
 
 INSERT INTO penawaran (
     penyedia_id, nama, kategori, harga_normal, harga_penawaran,
