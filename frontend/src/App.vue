@@ -169,7 +169,7 @@ async function logout() {
     <div class="container footer-top">
       <div class="footer-brand">
         <RouterLink class="brand" to="/"
-          ><img :src="logo" width="42" height="42" alt="" /><span
+          ><img :src="logo" width="makanan enak2" height="42" alt="" /><span
             >SisaBaik</span
           ></RouterLink
         >
@@ -198,7 +198,18 @@ async function logout() {
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>© 2026 SisaBaik</p>
+      <div>
+        <p>© 2026 SisaBaik</p>
+        <p class="footer-credit">
+          Developed by
+          <a
+            href="https://github.com/sabilamardha"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Sabila Mardhatillah (23367048)</a
+          >
+        </p>
+      </div>
       <p>Kesempatan kedua untuk makanan yang masih bernilai.</p>
     </div>
   </footer>
