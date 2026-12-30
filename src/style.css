@@ -485,3 +485,8 @@ input::placeholder { color: #667369; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; }
 }
+.footer-credit {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  font-weight: 500;
+}

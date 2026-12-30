@@ -2,9 +2,20 @@ Developed by Sabila Mardhatillah (23367048)
 
 # SisaBaik — Platform Penyelamatan Makanan Sisa
 
-SisaBaik adalah platform berbasis web *full-stack* yang menghubungkan usaha penyedia makanan yang memiliki stok berlebih yang masih layak konsumsi dengan konsumen yang membutuhkan[cite: 1, 12]. Platform ini bertujuan mengurangi sampah makanan (*food waste*) sekaligus memulihkan nilai ekonomi stok usaha[cite: 1, 33].
+SisaBaik adalah platform berbasis web *full-stack* yang menghubungkan usaha penyedia makanan yang memiliki stok berlebih yang masih layak konsumsi dengan konsumen yang membutuhkan. Platform ini bertujuan mengurangi sampah makanan (*food waste*) sekaligus memulihkan nilai ekonomi stok usaha.
 
 ---
+
+## Akun Uji Coba
+
+| Peran | Email | Password |
+|---|---|---|
+| Penyedia | `rina.baru@example.test` | `password123456789` |
+| Pembeli | `sabila.new@example.test` | `password123456789` |
+| Penyedia | `sabila@gmail.com` | `password123456789` |
+| Pembeli | `mardha@gmail.com` | `password123456789` |
+
+Akun ini hanya untuk pengembangan dan **harus dihapus atau diganti** sebelum dipakai sungguhan.
 
 ## Pengujian & Deployment — Chapter 11 (Minggu 12)
 
@@ -22,6 +33,7 @@ SisaBaik adalah platform berbasis web *full-stack* yang menghubungkan usaha peny
 - `npm run deploy:test http://127.0.0.1:3000` atau `npm run deploy:test https://NAMA-LAYANAN-ANDA.onrender.com`.
 - `npm run workflow:test` untuk regresi alur transaksi pada PostgreSQL lokal.
 - Dokumentasi hasil uji, performa/aksesibilitas, log tersamar, dan refleksi disimpan pada `docs/minggu12/`.
+
 
 ### Definisi Metrik & Batasan Fitur
 - Metrik dashboard dihitung di server per akun (`pembeli_id` / `penyedia_id`) dari seluruh riwayat: belanja/pendapatan dan penghematan/diskon dihitung pada pesanan yang selesai, tercatat diambil (`diambil_pada` terisi), serta berstatus pembayaran `dibayar` atau `gratis`; `penghematanBiayaPenjual` bernilai `null` karena biaya modal/pembuangan tidak dicatat.

@@ -198,7 +198,18 @@ async function logout() {
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>© 2026 SisaBaik</p>
+      <div>
+        <p>© 2026 SisaBaik</p>
+        <p class="footer-credit">
+          Developed by
+          <a
+            href="https://github.com/sabilamardha"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Sabila Mardhatillah (23367048)</a
+          >
+        </p>
+      </div>
       <p>Kesempatan kedua untuk makanan yang masih bernilai.</p>
     </div>
   </footer>
